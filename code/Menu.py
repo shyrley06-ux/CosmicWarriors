@@ -1,5 +1,4 @@
 
-
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
@@ -16,6 +15,7 @@ class Menu:
 
         self.title_font = pygame.font.Font(None, 72)
         self.option_font = pygame.font.Font(None, 42)
+        self.controls_font = pygame.font.Font(None, 25)
 
         self.options = [
             "NEW GAME",
@@ -51,11 +51,11 @@ class Menu:
         title = self.title_font.render(
             "COSMIC WARRIORS",
             True,
-            (255, 255, 255)
+            (0, 255, 255)
         )
 
         title_rect = title.get_rect(
-            center=(400, 150)
+            center=(400, 130)
         )
 
         self.window.blit(title, title_rect)
@@ -75,10 +75,25 @@ class Menu:
             )
 
             text_rect = text.get_rect(
-                center=(400, 300 + index * 70)
+                center=(400, 280 + index * 65)
             )
 
             self.window.blit(text, text_rect)
 
+        controls = self.controls_font.render(
+            "ARROWS: Navigate  |  ENTER: Select",
+            True,
+            (255, 255, 255)
+        )
+
+        controls_rect = controls.get_rect(
+            center=(400, 520)
+        )
+
+        self.window.blit(controls, controls_rect)
+
         pygame.display.update()
         return None
+
+
+
