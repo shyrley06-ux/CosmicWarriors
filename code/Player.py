@@ -19,6 +19,12 @@ class Player(Entity):
 
         self.bullets = []
 
+        # Som do tiro da nave do jogador
+        self.shoot_sound = pygame.mixer.Sound(
+            "assets/audio/sfxmint-retro-game-laser-60.wav"
+        )
+        self.shoot_sound.set_volume(0.35)
+
         self.surf = pygame.image.load(
             "assets/images/Nave roxa futurista.png"
         ).convert_alpha()
@@ -29,7 +35,6 @@ class Player(Entity):
         self.surf = pygame.transform.rotate(
             self.surf, -90
         )
-
 
         self.rect = self.surf.get_rect()
         self.rect.left = 20
@@ -52,8 +57,6 @@ class Player(Entity):
 
         self.rect.clamp_ip(self.window.get_rect())
 
-        self.rect.clamp_ip(self.window.get_rect())
-
     def shoot(self):
         shot = PlayShot(
             self.rect.right,
@@ -61,4 +64,6 @@ class Player(Entity):
         )
         self.bullets.append(shot)
 
+        # Reproduz o som do disparo
+        self.shoot_sound.play()
 

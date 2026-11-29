@@ -19,6 +19,12 @@ class Enemy(Entity):
         self.speed = 0
         self.health = 100
 
+        # Som do disparo inimigo
+        self.shoot_sound = pygame.mixer.Sound(
+            "assets/audio/sfxmint-magic-scifi-laser-37.wav"
+        )
+        self.shoot_sound.set_volume(0.35)
+
         self.surf = pygame.image.load(
             "assets/images/Enemy3.png"
         ).convert_alpha()
@@ -39,6 +45,7 @@ class Enemy(Entity):
         )
         self.shots.append(shot)
 
-
+        # Reproduz o som do disparo inimigo
+        self.shoot_sound.play()
 
 
