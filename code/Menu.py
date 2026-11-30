@@ -80,17 +80,24 @@ class Menu:
 
             self.window.blit(text, text_rect)
 
-        controls = self.controls_font.render(
+        controls = [
             "ARROWS: Navigate  |  ENTER: Select",
-            True,
-            (255, 255, 255)
-        )
+            "ARROWS/WASD: Move",
+            "SPACE: Shoot",
+        ]
 
-        controls_rect = controls.get_rect(
-            center=(400, 520)
-        )
+        for index, instruction in enumerate(controls):
+            text = self.controls_font.render(
+                instruction,
+                True,
+                (255, 255, 255)
+            )
 
-        self.window.blit(controls, controls_rect)
+            text_rect = text.get_rect(
+                center=(400, 470 + index * 30)
+            )
+
+            self.window.blit(text, text_rect)
 
         pygame.display.update()
         return None

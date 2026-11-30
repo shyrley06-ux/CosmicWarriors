@@ -51,10 +51,12 @@ class Game:
                 "YOU WIN!", True, (0, 255, 255)
             )
             message = text_font.render(
-                "Parabens, guerreira espacial!", True, (255, 255, 255)
+                "Congratulations, Space Warriors!",
+                True,
+                (255, 255, 255)
             )
             instruction = text_font.render(
-                "Pressione ENTER para voltar ao menu",
+                "Press ENTER to return to menu.",
                 True, (180, 180, 180)
             )
 
@@ -100,8 +102,9 @@ class Game:
                 True, (255, 255, 255)
             )
             instruction = pygame.font.Font(None, 28).render(
-                "Pressione ENTER para voltar ao menu",
-                True, (180, 180, 180)
+                "Press ENTER to return to menu",
+                True,
+                (180, 180, 180)
             )
 
             self.window.blit(
